@@ -1,0 +1,12 @@
+[agent]
+max_tool_rounds = 4
+history_messages = 16
+
+[ollama]
+base_url = "http://127.0.0.1:11434"
+model = "qwen3:4b"
+request_timeout = 180
+
+[memory]
+enabled = true
+path = "~/.local/share/tos-coagent/memory.sqlite3"
