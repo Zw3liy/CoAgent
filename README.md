@@ -33,3 +33,20 @@ See docs/SECURITY_MODEL.md and docs/DEPLOYMENT_PLAN.md.
 Run: python3 -m unittest discover -s tests -v
 
 This alpha release is not a production autonomous administrator. Model selection and installation must wait until the server's available RAM, CPU and storage health have been measured.
+
+
+## Server preflight
+
+Before installing Ollama or downloading a model on the TOS server, run the read-only hardware/runtime check:
+
+```bash
+bash scripts/coagent_preflight.sh
+```
+
+For SMART attributes, run it with sudo if smartctl is already installed:
+
+```bash
+sudo bash scripts/coagent_preflight.sh
+```
+
+This script does not install packages, download models, change services, write to disks or alter the firewall.
