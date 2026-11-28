@@ -1,30 +1,35 @@
-# CoAI Agent
+# TOS CoAgent — Local AI server assistant
 
-[![Agent Status](STATUS.md)](https://github.com/Zw3liy/CoAgent)
+CoAgent is being developed into the local AI brain for TOS server operations. The repository contains a legacy Windows prototype and a new Linux-local AI core under active development.
 
-## Overview
-CoAI Agent is a **CMD-based diagnostic and automation framework** that integrates batch scripts with Python modules.  
-It runs health checks, resolves conflicts, generates proposals, automates workflows, and syncs results directly to GitHub with live status badges.
+## Linux-local core (alpha 1)
 
----
+- Interactive natural-language terminal chat.
+- Local Ollama inference through loopback HTTP only.
+- Local SQLite conversation history with a clear command.
+- Read-only Linux tools for server overview, systemd service status, listeners, Docker container listing and block-device layout.
+- Fixed tool allow-list, bounded tool-call loop and no arbitrary shell command tool.
+- No write operations, privilege escalation, GitHub pushes or automatic repair in alpha 1.
 
-## ✨ Features
-- **Diagnostics & Repair**
-  - Detects port conflicts (Apache/MySQL).
-  - Logs agent health and repair actions.
-- **Python Intelligence**
-  - Troubleshooting (`co_troubleshoot.py`)
-  - Fuel cost calculator (`co_fuelcalc.py`)
-  - Proposal drafting (`co_proposal.py`)
-  - Script generator (`co_scriptgen.py`)
-  - SEO optimizer (`co_seo.py`)
-  - Badge updater (`co_badge.py`)
-- **Status Badge**
-  - Auto-updates `STATUS.md` with timestamp + health summary.
-  - Displays live badge in README.
-- **GitHub Sync**
-  - Stages, commits, pulls, and pushes changes automatically.
+## Run
 
----
+Python 3.11+ is required. Ollama must be installed locally and the selected model must already be present.
 
-## 📂 Repository Structure
+Run: python3 -m coagent --doctor
+Then: python3 -m coagent
+
+Copy config.example.toml to ~/.config/tos-coagent/config.toml and select a locally installed model that supports tool calling.
+
+## Security
+
+Do not run legacy scripts/co_check_agent.bat on a server: it can terminate processes by port match and restart Apache/MySQL. Do not run co_upgrade.py on a production checkout: it overwrites module files. Legacy code is retained but is not used by the Linux package.
+
+Ollama must remain bound to 127.0.0.1:11434; do not expose that port through UFW, Docker or Cloudflare Tunnel. Run CoAgent under a dedicated unprivileged account with no sudo, Docker or LXD group membership.
+
+See docs/SECURITY_MODEL.md and docs/DEPLOYMENT_PLAN.md.
+
+## Tests
+
+Run: python3 -m unittest discover -s tests -v
+
+This alpha release is not a production autonomous administrator. Model selection and installation must wait until the server's available RAM, CPU and storage health have been measured.
