@@ -130,7 +130,7 @@ def listening_ports(_: dict[str, Any]) -> dict[str, Any]:
 def docker_status(_: dict[str, Any]) -> dict[str, Any]:
     result = _run([
         "docker", "ps", "--no-trunc",
-        "--format", "{{.Names}}\\t{{.Image}}\\t{{.Status}}\\t{{.Ports}}",
+        "--format", "{{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}",
     ], timeout=10, limit=12000)
     if result.get("returncode") not in (0, None):
         result["note"] = "Docker inspection failed. CoAgent will not request docker-group or root access."
